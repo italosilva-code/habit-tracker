@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Mis hábitos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#11131d" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hábitos">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icono.png"><link rel="apple-touch-icon" href="/icono.png">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11131d);--ink:light-dark(#15172a,#eceefb);--soft:light-dark(#5b5f78,#a5aac6);--line:light-dark(#e3e5ee,#2a2f45);--div:light-dark(#a9afc6,#ffffff);--cel:light-dark(#f0f1f6,#1f2334);--pen:light-dark(#1f3ecf,#8fa3ff);--band:light-dark(#1f3ecf,#3350d8);--hoy:light-dark(#fff2b8,#4a4210)}
+:root{--c-azul:light-dark(#1f3ecf,#8fa3ff);--c-celeste:light-dark(#0c94c4,#5cc8ee);--c-verde:light-dark(#1f9254,#5fd193);--c-amarillo:light-dark(#dba400,#f5cd45);--c-naranja:light-dark(#e56a10,#ff9d57);--c-rojo:light-dark(#d02f3a,#ff7a80);--c-rosa:light-dark(#d6408f,#ff8cc6);--c-morado:light-dark(#7c3fc4,#bd93f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.5 Karla,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--pen);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{border-bottom:1px solid var(--line);padding:4px 16px}
+.in{max-width:760px;margin:auto;display:flex;align-items:center;gap:2px}
+.tit{flex:0 1 auto;min-width:128px;text-align:center;line-height:1.25}
+h1{font-size:16px;font-weight:600;margin:0;line-height:1.25}
+header button{width:40px;font-size:22px;line-height:1;border-radius:8px;color:var(--soft)}
+#ant{margin-left:-12px}
+header button:disabled{opacity:.3;cursor:default}
+header #editar{margin-left:auto;margin-right:-8px;width:auto;padding:0 8px;font-size:15px;font-weight:600;color:var(--pen)}
+#aviso{margin:0;padding:8px 16px;background:var(--hoy);text-align:center}#aviso:empty{display:none}
+</style>
+<header><div class="in">
+<button id="ant" aria-label="Mes anterior">‹</button>
+<div class="tit"><h1 id="mes" aria-live="polite">Mis hábitos</h1></div>
+<button id="sig" aria-label="Mes siguiente">›</button>
+<button id="editar" aria-label="Editar hábitos">Editar</button></div></header>
+<p id="aviso" role="status"></p>
+<style>
+#sc{flex:1;overflow:auto;padding:0 16px;overscroll-behavior:contain}
+#g{position:relative;display:grid;max-width:760px;margin:0 auto 24px}
+#g>*{background:var(--bg)}
+.h{position:sticky;top:0;z-index:2;height:var(--hh);padding:10px 0 8px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.h span{writing-mode:vertical-rl;transform:rotate(180deg);height:100%;font-size:15px;font-weight:500;line-height:1.1}
+#g>.k{position:sticky;left:0;z-index:3}
+.d{position:sticky;left:0;z-index:1;display:flex;align-items:center;gap:5px;height:44px;font-size:13px;color:var(--soft)}
+.d b{font-size:15px;font-weight:500;color:var(--ink);width:26px;line-height:26px;text-align:center;border-radius:13px}
+.c{padding:3px;height:44px;display:block}
+.c i{display:block;height:100%;border-radius:8px;background:var(--cel);transition:background .15s}
+.c[aria-pressed=true] i{background:var(--pen)}
+.d.t b{background:var(--pen);color:var(--bg)}.c.t i{box-shadow:inset 0 0 0 1.5px var(--pen)}
+#g>.v{border-left:1.5px solid var(--div)}
+.c:disabled{cursor:default}.c.f i{opacity:.45}.d.f b{color:var(--soft)}
+#g>.n{border-bottom:3px solid var(--pen)}
+#g>.eje{align-items:end;padding-bottom:4px}
+.eje svg,.graf svg{display:block;width:100%;overflow:visible}
+.eje text{font-size:13px;fill:var(--soft);text-anchor:middle}
+.graf line{stroke:var(--line)}.graf polyline{fill:none;stroke:var(--pen);stroke-width:2;stroke-linejoin:round}.graf circle{fill:var(--pen)}
+#g>.s{position:sticky;bottom:0;z-index:2;height:40px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+#g>.s.k{z-index:3;font-size:13px;font-weight:400;color:var(--soft);justify-content:start}
+.vacio{text-align:center;padding:48px 0;max-width:34ch;margin:auto}
+</style>
+<main id="sc"><div id="g"></div></main>
+<style>
+dialog{border:0;padding:20px 16px;width:min(480px,calc(100% - 24px));max-height:88%;background:var(--bg);color:var(--ink);border-radius:14px}
+dialog::backdrop{background:#0009}
+h2{font-size:20px;line-height:1.2;margin:0 0 12px}
+.fila,#nuevoF,#quitados div{display:flex;gap:4px;align-items:center;margin-bottom:8px}
+.punto{flex:none;width:40px;display:grid;place-items:center}
+.punto::before{content:'';width:22px;height:22px;border-radius:50%;background:var(--p)}
+.op{margin:-2px 0 14px;padding:4px 6px;border-radius:10px;background:var(--cel)}
+.op>div{display:flex;justify-content:space-between}
+.op .punto{flex:1;padding:0;min-width:0}
+.op .punto[aria-pressed=true]::before{box-shadow:0 0 0 3px var(--cel),0 0 0 5px var(--p)}
+.op .acc button{flex:1;font-weight:600}
+.rojo,#quitados .rojo{color:var(--c-rojo)}
+dialog input{flex:1;height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;background:none}
+dialog button{min-width:40px;padding:0 6px;border-radius:8px}
+dialog button:disabled{opacity:.3}
+.lleno{background:var(--band);color:#fff;padding:0 16px}
+#quitados span{flex:1;overflow-wrap:anywhere}#quitados p{margin:16px 0 4px;color:var(--soft)}
+#quitados button{color:var(--pen);font-weight:600}
+#cerrar{width:100%;margin-top:12px;border:1.5px solid var(--line)}
+#importar{display:block;width:100%;height:44px;line-height:44px;text-align:center;color:var(--pen);font-weight:600;cursor:pointer}
+#importar[hidden]{display:none}
+#entrar input{width:100%;margin-bottom:10px}#entrar .lleno{width:100%}#error{margin:0 0 10px;color:var(--c-rojo)}#error:empty{display:none}
+</style>
+<dialog id="entrar" aria-labelledby="et"><h2 id="et">Mis hábitos</h2><form id="claveF">
+<input type="text" name="username" value="mis-habitos" autocomplete="username" hidden>
+<input id="clave" type="password" aria-label="Clave" placeholder="Tu clave" autocomplete="current-password" required>
+<p id="error" role="alert"></p><button class="lleno">Entrar</button></form></dialog>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Editar hábitos</h2>
+<div id="lista"></div>
+<form id="nuevoF"><input id="nuevo" aria-label="Nuevo hábito" placeholder="Nuevo hábito, ej. Leer 20 min" maxlength="40" autocomplete="off"><button class="lleno">Agregar</button></form>
+<label id="importar" hidden>Importar respaldo<input id="archivo" type="file" accept=".json,application/json" hidden></label>
+<div id="quitados"></div>
+<button id="cerrar">Listo</button></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0');
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const COL=['azul','celeste','verde','amarillo','naranja','rojo','rosa','morado'];
+const color=h=>`var(--c-${COL.includes(h.color)?h.color:'azul'})`;
+const hoy=()=>{const d=new Date();return{m:d.getFullYear()+'-'+p2(d.getMonth()+1),d:d.getDate()}};
+let mes=hoy().m,habs=[],habsOk=false,doc={},mesOk=false,cambios=0,firma='',visto=hoy().m+hoy().d;
+// Cambios aún no confirmados, por mes: {mes:{dia:{habito:bool}}}
+const cola={},vuelo={};
+const aviso=t=>$('aviso').textContent=t;
+const dias=m=>{const[a,b]=m.split('-').map(Number);return new Date(a,b,0).getDate()};
+const val=(d,h)=>cola[mes]?.[d]?.[h]??vuelo[mes]?.[d]?.[h]??doc[d]?.[h]??false;
+const cols=()=>habs.filter(h=>{
+  for(let d=1;d<=31;d++)if(val(d,h.id))return true;
+  return !h.archivado&&(h.desde||'')<=mes});
+
+async function api(metodo,ruta,cuerpo){
+  const r=await fetch('/api/'+ruta,{method:metodo,headers:cuerpo&&{'content-type':'application/json'},body:cuerpo&&JSON.stringify(cuerpo)});
+  const x=await r.json().catch(()=>({}));
+  if(r.ok)return x;
+  if(r.status===401&&!$('entrar').open)$('entrar').showModal();
+  throw Object.assign(new Error(x.error||'Error'),{status:r.status});
+}
+
+const ro=new ResizeObserver(()=>grafico());
+function armar(){
+  const H=cols(),n=H.length,N=dias(mes),t=hoy(),g=$('g'),[a,b]=mes.split('-').map(Number);
+  $('mes').textContent=MES[b-1]+' '+a;$('sig').disabled=mes>=t.m;
+  g.replaceChildren();ro.disconnect();
+  if(!n){g.style.gridTemplateColumns='1fr';const p=document.createElement('p');p.className='vacio';p.style.border=0;
+    p.textContent=!habsOk||!mesOk?'Cargando tu tabla…':'No hay hábitos en este mes. Toca «Editar hábitos» para agregar uno.';g.append(p);return}
+  g.style.gridTemplateColumns=`36px repeat(${n},minmax(38px,1fr)) minmax(84px,${Math.max(1.6,n*.36)}fr)`;
+  g.style.setProperty('--hh',Math.min(176,Math.max(80,Math.max(...H.map(h=>h.nombre.length))*8.4+24))+'px');
+  const el=(tag,cl,html='')=>{const e=document.createElement(tag);e.className=cl;e.innerHTML=html;g.append(e);return e};
+  const v=i=>i?' v':'';
+  const pos=(e,r,c)=>{e.style.gridRow=r;e.style.gridColumn=c;return e};
+  pos(el('div','h k'),1,1);
+  H.forEach((h,i)=>{const e=pos(el('div','h n'+v(i),'<span></span>'),1,i+2);e.firstChild.textContent=h.nombre;e.style.setProperty('--pen',color(h))});
+  pos(el('div','h eje','<svg id="eje" height="20" aria-hidden="true"></svg>'),1,n+2);
+  for(let d=1;d<=N;d++){
+    const fut=mes===t.m&&d>t.d,cl=mes===t.m&&d===t.d?' t':fut?' f':'';
+    pos(el('div','d'+cl,`<b>${d}</b>`),d+1,1);
+    H.forEach((h,i)=>{const e=pos(el('button','c'+cl,'<i></i>'),d+1,i+2);
+      e.style.setProperty('--pen',color(h));e.dataset.d=d;e.dataset.h=h.id;e.disabled=fut;e.setAttribute('aria-label',h.nombre+', día '+d)});
+  }
+  pos(el('div','graf','<svg id="graf" role="img" aria-label="Hábitos cumplidos por día"></svg>'),`2/${N+2}`,n+2);
+  pos(el('div','s k','Total'),N+2,1);
+  H.forEach((h,i)=>pos(el('div','s'),N+2,i+2).dataset.s=h.id);
+  pos(el('div','s'),N+2,n+2);
+  pintar();ro.observe($('graf'));
+}
+function pintar(){
+  for(const c of document.querySelectorAll('.c'))c.setAttribute('aria-pressed',val(c.dataset.d,c.dataset.h));
+  for(const s of document.querySelectorAll('[data-s]')){let k=0;for(let d=1;d<=31;d++)k+=val(d,s.dataset.s)?1:0;s.textContent=k}
+  grafico();
+}
+function grafico(){
+  const g=$('graf'),e=$('eje');if(!g)return;
+  const H=cols(),n=H.length,N=dias(mes),w=g.clientWidth,x=k=>12+k*(w-24)/n,R=g.closest('#g').querySelector('.d').offsetHeight;
+  g.setAttribute('height',N*R);g.style.height=N*R+'px';
+  const c=[];for(let d=1;d<=N;d++)c.push(H.filter(h=>val(d,h.id)).length);
+  let s='';for(let k=0;k<=n;k++)s+=`<line x1="${x(k)}" x2="${x(k)}" y1="0" y2="${N*R}" />`;
+  // La línea va del primer al último día con marcas
+  const i0=c.findIndex(Boolean),i1=c.findLastIndex(Boolean);
+  if(i0>=0){const q=c.slice(i0,i1+1).map((k,i)=>[x(k),(i0+i+.5)*R]);
+    s+=`<polyline points="${q.join(' ')}"/>`+q.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}
+  g.innerHTML=s;
+  e.innerHTML=Array.from({length:n+1},(_,k)=>n>6&&k%2&&k<n||n>6&&k===n-1?'':`<text x="${x(k)}" y="15">${k}</text>`).join('');
+}
+function refrescar(){
+  const f=JSON.stringify([mes,hoy(),habsOk,mesOk,cols().map(h=>[h.id,h.nombre,h.color])]);
+  if(f!==firma){const antes=firma;firma=f;armar();if(!antes||irA)centrar()}else pintar();
+}
+let irA=true;
+function centrar(){
+  if(!habsOk||!mesOk)return;irA=false;
+  const t=hoy();let d=mes===t.m?t.d:1;
+  if(mes!==t.m)for(d=1;d<28&&!habs.some(h=>val(d,h.id));d++);
+  const s=$('sc');s.scrollTop=mes===t.m?(d-1)*44-(s.clientHeight-40-$('g').firstChild.offsetHeight)/2+22:(d-1)*44;
+}
+function abrirMes(m){mes=m;doc={};mesOk=false;irA=true;refrescar();cargar()}
+async function cargar(){
+  const m=mes,antes=cambios;
+  try{
+    const x=await api('GET','datos?mes='+m);
+    if(m!==mes)return;
+    if(antes!==cambios)return cargar(); // marcaste algo mientras cargaba
+    habs=x.habitos;doc=x.dias;habsOk=mesOk=true;aviso('');
+    refrescar();if($('dlg').open)listar();
+  }catch(e){if(e.status!==401&&m===mes)aviso(e.status===503?e.message:'No se pudo cargar. Revisa tu conexión y vuelve a abrir la app.')}
+}
+async function enviar(m){ // una escritura a la vez por mes
+  if(vuelo[m]||!cola[m])return;
+  const p=vuelo[m]=cola[m];delete cola[m];
+  try{
+    await api('PUT','marcas',{cambios:Object.entries(p).flatMap(([d,x])=>Object.entries(x).map(([h,v])=>[m+'-'+p2(d),h,v]))});
+    if(m===mes)for(const d in p)doc[d]={...doc[d],...p[d]};
+    aviso('');
+  }catch(e){aviso('No se guardó el último cambio. Vuelve a marcarlo.')}
+  delete vuelo[m];cambios++;
+  if(m===mes)refrescar();enviar(m);
+}
+$('g').addEventListener('click',e=>{
+  const c=e.target.closest('.c');if(!c||c.disabled)return;
+  if(!mesOk){aviso('Espera un momento, aún se están cargando tus datos.');return}
+  const{d,h}=c.dataset,v=!val(d,h);
+  ((cola[mes]??={})[d]??={})[h]=v;cambios++;pintar();enviar(mes)});
+const mover=k=>{const[a,b]=mes.split('-').map(Number),x=new Date(a,b-1+k,1);abrirMes(x.getFullYear()+'-'+p2(x.getMonth()+1))};
+$('ant').onclick=()=>mover(-1);$('sig').onclick=()=>mover(1);
+document.addEventListener('visibilitychange',()=>{const t=hoy(),k=t.m+t.d;if(document.hidden)return;if(k!==visto){visto=k;irA=true;if(mes!==t.m)return abrirMes(t.m)}cargar()});
+
+// Editor de hábitos
+const guardarH=async(id,x)=>{try{await api('PATCH','habitos/'+id,x);Object.assign(habs.find(h=>h.id===id)||{},x);habs.sort((a,b)=>a.orden-b.orden);cambios++;refrescar();listar()}catch(e){aviso('No se guardó el cambio en el hábito. Inténtalo otra vez.')}};
+async function borrar(id){
+  try{await api('DELETE','habitos/'+id);cambios++;await cargar()}catch(e){aviso('No se pudo borrar el hábito. Inténtalo otra vez.')}
+}
+let firmaL='',abierto='',porBorrar='';
+const nodo=(html,cl='')=>{const e=document.createElement('div');e.className=cl;e.innerHTML=html;return e};
+function listar(){
+  const A=habs.filter(h=>!h.archivado),Q=habs.filter(h=>h.archivado),f=JSON.stringify([habs,abierto,porBorrar]);
+  if(f===firmaL)return;firmaL=f;
+  const act=document.activeElement?.dataset?.id,esc=document.activeElement?.value;
+  $('lista').replaceChildren(...A.flatMap((h,i)=>{
+    const r=nodo('<button class="punto" aria-label="Cambiar color"></button><input maxlength="40" aria-label="Nombre del hábito"><button aria-label="Opciones">⋯</button>','fila');
+    const[c,n,o]=r.children;n.value=h.nombre;n.dataset.id=h.id;c.style.setProperty('--p',color(h));
+    c.onclick=o.onclick=()=>{abierto=abierto===h.id?'':h.id;listar()};o.setAttribute('aria-expanded',abierto===h.id);
+    n.onchange=()=>{const v=n.value.trim();if(v&&v!==h.nombre)guardarH(h.id,{nombre:v});else n.value=h.nombre};
+    if(abierto!==h.id)return[r];
+    const p=nodo('<div></div><div class="acc"><button>↑ Subir</button><button>↓ Bajar</button><button class="rojo">Quitar</button></div>','op');
+    p.firstChild.append(...COL.map(k=>{const b=document.createElement('button');b.className='punto';b.setAttribute('aria-label','Color '+k);
+      b.setAttribute('aria-pressed',(h.color||'azul')===k);b.style.setProperty('--p',`var(--c-${k})`);b.onclick=()=>guardarH(h.id,{color:k});return b}));
+    const[s,b,q]=p.lastChild.children;s.disabled=!i;b.disabled=i===A.length-1;
+    const cambia=async x=>{const a=h.orden,z=x.orden;await guardarH(h.id,{orden:z});await guardarH(x.id,{orden:a})};
+    s.onclick=()=>cambia(A[i-1]);b.onclick=()=>cambia(A[i+1]);q.onclick=()=>{abierto='';guardarH(h.id,{archivado:true})};
+    return[r,p]}));
+  if(act){const n=[...document.querySelectorAll('#lista input')].find(x=>x.dataset.id===act);if(n){n.value=esc;n.focus()}}
+  $('importar').hidden=habs.length>0;
+  const z=$('quitados');z.replaceChildren();
+  if(Q.length){const p=document.createElement('p');p.textContent='Quitados';z.append(p,...Q.map(h=>{
+    const si=porBorrar===h.id,r=nodo(`<span></span><button${si?' class="rojo"':''}>${si?'Sí, borrar':'Recuperar'}</button><button${si?'':' class="rojo"'}>${si?'No':'Borrar'}</button>`);
+    const[t,a,b]=r.children;t.textContent=si?`¿Borrar «${h.nombre}» y todas sus marcas? No se puede deshacer.`:h.nombre;
+    a.onclick=()=>{if(si){porBorrar='';borrar(h.id)}else guardarH(h.id,{archivado:false})};
+    b.onclick=()=>{porBorrar=si?'':h.id;listar()};return r}))}
+}
+$('editar').onclick=()=>{if(!habsOk)return;abierto=porBorrar='';listar();$('dlg').showModal()};
+$('cerrar').onclick=()=>$('dlg').close();
+$('nuevoF').onsubmit=async e=>{e.preventDefault();const v=$('nuevo').value.trim();if(!v||!habsOk)return;
+  try{await api('POST','habitos',{nombre:v,orden:Math.max(0,...habs.map(h=>h.orden||0))+1,desde:hoy().m,color:COL.find(k=>!habs.some(h=>!h.archivado&&(h.color||'azul')===k))||'azul'});$('nuevo').value='';cambios++;await cargar()}
+  catch(e){aviso('No se pudo agregar el hábito. Inténtalo otra vez.')}};
+
+$('archivo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{await api('POST','importar',JSON.parse(await f.text()));$('dlg').close();cambios++;irA=true;await cargar()}
+  catch(x){$('dlg').close();aviso(x.status?x.message:'Ese archivo no es un respaldo válido.')}};
+
+$('entrar').oncancel=e=>e.preventDefault();
+$('claveF').onsubmit=async e=>{e.preventDefault();$('error').textContent='';
+  try{await api('POST','entrar',{clave:$('clave').value});$('clave').value='';$('entrar').close();irA=true;cargar()}
+  catch(x){$('error').textContent=x.status?x.message:'No hay conexión. Inténtalo otra vez.'}};
+
+abrirMes(mes);
+}
+</script>
+</body></html>
