@@ -2,6 +2,7 @@
   "name": "mis-habitos",
   "main": "worker.js",
   "compatibility_date": "2026-10-01",
+  "workers_dev": true,
   // Sin database_id: Cloudflare crea la base de datos en el primer deploy
   "d1_databases": [{ "binding": "DB", "database_name": "mis-habitos" }]
 }

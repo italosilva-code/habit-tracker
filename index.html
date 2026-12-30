@@ -213,6 +213,22 @@ const guardarH=async(id,x)=>{try{await api('PATCH','habitos/'+id,x);Object.assig
 async function borrar(id){
   try{await api('DELETE','habitos/'+id);cambios++;await cargar()}catch(e){aviso('No se pudo borrar el hábito. Inténtalo otra vez.')}
 }
+// Mueve un hábito una posición: se ve al instante y luego se guarda el orden completo
+let ordenPend=null,ordenando=false;
+function moverH(id,k){
+  const A=habs.filter(h=>!h.archivado),i=A.findIndex(h=>h.id===id),j=i+k;
+  if(i<0||j<0||j>=A.length)return;
+  [A[i],A[j]]=[A[j],A[i]];
+  habs=[...A,...habs.filter(h=>h.archivado)].map((h,n)=>({...h,orden:n+1}));
+  cambios++;ordenPend=habs.map(h=>h.id);refrescar();listar();guardarOrden();
+}
+async function guardarOrden(){
+  if(ordenando)return;ordenando=true;let falla=false;
+  while(ordenPend){const ids=ordenPend;ordenPend=null;
+    try{await api('PUT','orden',{ids})}catch(e){falla=!ordenPend}}
+  ordenando=false;cambios++;
+  if(falla){await cargar();aviso('No se guardó el nuevo orden. Inténtalo otra vez.')}
+}
 let firmaL='',abierto='',porBorrar='';
 const nodo=(html,cl='')=>{const e=document.createElement('div');e.className=cl;e.innerHTML=html;return e};
 function listar(){
@@ -229,8 +245,7 @@ function listar(){
     p.firstChild.append(...COL.map(k=>{const b=document.createElement('button');b.className='punto';b.setAttribute('aria-label','Color '+k);
       b.setAttribute('aria-pressed',(h.color||'azul')===k);b.style.setProperty('--p',`var(--c-${k})`);b.onclick=()=>guardarH(h.id,{color:k});return b}));
     const[s,b,q]=p.lastChild.children;s.disabled=!i;b.disabled=i===A.length-1;
-    const cambia=async x=>{const a=h.orden,z=x.orden;await guardarH(h.id,{orden:z});await guardarH(x.id,{orden:a})};
-    s.onclick=()=>cambia(A[i-1]);b.onclick=()=>cambia(A[i+1]);q.onclick=()=>{abierto='';guardarH(h.id,{archivado:true})};
+    s.onclick=()=>moverH(h.id,-1);b.onclick=()=>moverH(h.id,1);q.onclick=()=>{abierto='';guardarH(h.id,{archivado:true})};
     return[r,p]}));
   if(act){const n=[...document.querySelectorAll('#lista input')].find(x=>x.dataset.id===act);if(n){n.value=esc;n.focus()}}
   $('importar').hidden=habs.length>0;

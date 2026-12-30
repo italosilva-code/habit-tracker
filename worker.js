@@ -126,6 +126,16 @@ async function api(req, env, url) {
     return json({ ok: true });
   }
 
+  // ids: todos los hábitos en su nuevo orden. Se guarda completo de una vez,
+  // así dos hábitos nunca quedan con la misma posición.
+  if (ruta === "PUT /api/orden") {
+    const ids = cuerpo?.ids;
+    if (!Array.isArray(ids) || !ids.length || ids.length > 500 || !ids.every(esId)) return malo("Orden no válido");
+    await db.prepare(`UPDATE habitos SET orden = (SELECT key + 1 FROM json_each(?1) WHERE value = habitos.id)
+      WHERE id IN (SELECT value FROM json_each(?1))`).bind(JSON.stringify(ids)).run();
+    return json({ ok: true });
+  }
+
   const id = url.pathname.match(/^\/api\/habitos\/([\w-]{1,64})$/)?.[1];
   if (id && req.method === "PATCH") {
     const campos = Object.keys(REGLAS).filter((k) => cuerpo && k in cuerpo);
